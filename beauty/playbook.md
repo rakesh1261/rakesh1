@@ -1,0 +1,29 @@
+# Beautywali Didi — Growth Playbook
+Last updated: 2026-12-14 (after Ep 03 script)
+
+## Audience (hypotheses unless marked [from comments])
+- Core problems: hair fall, dandruff (worse in winter), tan, acne marks, ingredient confusion
+- Frequent questions: "kya yeh roz laga sakte hain?", "kitna lagana hai?", oily vs dry skin fit
+- Requested topics: none yet (no comment data pulled)
+
+## What's working (evidence)
+- No metrics yet: Windsor reads paused on 2026-12-14 (free plan, 4 accounts connected vs 1 allowed). Only 2 reels live — all patterns are hypotheses.
+- Hooks: Ep1 benefit+question; Ep2 benefit+"sahi laga rahe ho?"; Ep3 myth-busting + open loop ("chautha Mummy wala")
+- Topics/categories: skincare x2 → Ep3 haircare (rotation)
+- Covers: topic-reveal scene
+- CTAs: Save + follow in voice; comment question pinned
+
+## Do more (hypotheses)
+- Myth-busting "4 sach" format with a relatable Indian-household angle (Mummy/champi)
+- One open loop in line 2, paid off by the last tip
+- Topic-specific save/share CTA ("us dost ko bhejo jo…")
+## Do less
+- Repeating the same "sahi laga rahe ho?" hook wording two episodes running
+- Same category 3x in a row
+
+## Episode log (short)
+| Ep | Topic | Hook style | CTA | Views | Saves | Shares | Follows | Note |
+|----|-------|-----------|-----|-------|-------|--------|---------|------|
+| 1 | Niacinamide | benefit+question | Save+Follow | n/a | n/a | n/a | n/a | metrics blocked |
+| 2 | Sunscreen myths | benefit+question | Save+Follow | n/a | n/a | n/a | n/a | metrics blocked |
+| 3 | Hair oiling myths | myth-bust + open loop | Save (night-routine) | — | — | — | — | script ready |
