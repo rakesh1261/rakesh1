@@ -1,5 +1,5 @@
 # Beautywali Didi — Growth Playbook
-Last updated: 2026-12-14 (after Ep 03 script)
+Last updated: 2026-12-15 (after Ep 03 published)
 
 ## Audience (hypotheses unless marked [from comments])
 - Core problems: hair fall, dandruff (worse in winter), tan, acne marks, ingredient confusion
@@ -17,6 +17,7 @@ Last updated: 2026-12-14 (after Ep 03 script)
 - Myth-busting "4 sach" format with a relatable Indian-household angle (Mummy/champi)
 - One open loop in line 2, paid off by the last tip
 - Topic-specific save/share CTA ("us dost ko bhejo jo…")
+- Voice: TTSForFree Swara works on free quota (Priya Gemini too costly); needs ~1.38x + tight phrase gaps to hit ~33 s
 ## Do less
 - Repeating the same "sahi laga rahe ho?" hook wording two episodes running
 - Same category 3x in a row
@@ -26,4 +27,4 @@ Last updated: 2026-12-14 (after Ep 03 script)
 |----|-------|-----------|-----|-------|-------|--------|---------|------|
 | 1 | Niacinamide | benefit+question | Save+Follow | n/a | n/a | n/a | n/a | metrics blocked |
 | 2 | Sunscreen myths | benefit+question | Save+Follow | n/a | n/a | n/a | n/a | metrics blocked |
-| 3 | Hair oiling myths | myth-bust + open loop | Save (night-routine) | — | — | — | — | script ready |
+| 3 | Hair oiling myths | myth-bust + open loop | Save (agli champi se pehle) | — | — | — | — | published 15 Dec; TTSForFree Swara voice (1.38x, phrase-level caption sync) |
