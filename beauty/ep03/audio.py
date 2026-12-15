@@ -1,36 +1,30 @@
-# Ep 3: TTSForFree Swara audio in 2 parts (p1 = lines 1-3, p2 = lines 4-7).
-# Splits each part into voice lines at its longest silences, speeds 1.15x, tightens pauses.
-import subprocess, json, re
+# Ep 3: TTSForFree Swara audio, 2 parts. Phrase spans mapped by hand from silencedetect (-35dB, 0.25s).
+# Each script line = list of phrase spans; phrase gaps tightened to IG, line gaps to LG; sped up by TEMPO.
+import subprocess, json
+P1, P2 = "src/p1.mp3", "src/p2.mp3"
+LINES = [
+  [(P1,0.26,1.07),(P1,1.45,2.37),(P1,3.59,5.70)],                                   # Silky baal / bina dandruff? / champi galat?
+  [(P1,6.81,9.28),(P1,10.46,11.47),(P1,11.84,13.56),(P1,14.00,15.60)],              # Mummy... / aaj todte / 4 myths / chautha mummy wala
+  [(P1,16.70,17.42),(P1,17.97,19.29),(P1,19.86,23.83)],                             # pehla sach / ugata nahi / nariyal tel...
+  [(P2,0.25,0.83),(P2,1.12,1.83),(P2,2.91,4.68),(P2,5.02,6.42)],                    # doosra / dandruff hai? / scalp avoid / badh sakta
+  [(P2,7.50,7.98),(P2,8.45,9.41),(P2,9.86,11.58),(P2,12.60,13.14),(P2,13.55,14.64)],# teesra / thoda sa / lengths ends / baal hain / pakode
+  [(P2,15.82,16.28),(P2,16.69,18.08),(P2,18.57,20.63),(P2,21.05,22.20)],            # chautha / raat bhar / 1-2 ghante / mild shampoo
+  [(P2,23.58,25.78),(P2,26.88,27.67),(P2,28.82,29.90),(P2,31.00,31.72),(P2,32.10,34.33)], # soft shiny / naya oil / patch test / save / follow
+]
+PAD=0.04; IG=0.08; LG=0.22; TEMPO=1.38
 def dur(f): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
-def speech(f):
-    out=subprocess.run(["ffmpeg","-i",f,"-af","silencedetect=noise=-35dB:d=0.25","-f","null","-"],capture_output=True,text=True).stderr
-    st=[float(x) for x in re.findall(r"silence_start: ([\d.]+)",out)]; en=[float(x) for x in re.findall(r"silence_end: ([\d.]+)",out)]
-    D=dur(f); sil=list(zip(st,en+[D]*(len(st)-len(en))))
-    # speech spans between silences
-    spans=[];prev=0.0
-    for a,b in sil:
-        if a-prev>0.05: spans.append([prev,a])
-        prev=b
-    if D-prev>0.05: spans.append([prev,D])
-    return spans
-def group(spans,n):
-    gaps=sorted(range(len(spans)-1),key=lambda i:spans[i+1][0]-spans[i][1],reverse=True)[:n-1]
-    cuts=sorted(gaps);out=[];s=0
-    for c in cuts: out.append((spans[s][0],spans[c][1])); s=c+1
-    out.append((spans[s][0],spans[-1][1])); return out
-segs=[]
-for f,n in [("src/p1.mp3",3),("src/p2.mp3",4)]:
-    for a,b in group(speech(f),n): segs.append((f,a,b))
-pad=0.06; gap=0.28; tempo=1.15
-t=0.25;timing=[]
-for i,(f,a,b) in enumerate(segs):
-    a=max(0,a-pad);b+=pad
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-ss",str(a),"-to",str(b),"-i",f,"-af",f"atempo={tempo}","-ar","44100","-ac","1",f"src/s{i}.wav"],check=True)
-    d=dur(f"src/s{i}.wav"); timing.append((round(t,3),round(t+d,3))); t+=d+gap
-total=t-gap+0.9
-inputs=sum([["-i",f"src/s{i}.wav"] for i in range(len(segs))],[])
-fc="".join(f"[{i}]adelay={int(timing[i][0]*1000)}[d{i}];" for i in range(len(segs)))
-fc+="".join(f"[d{i}]" for i in range(len(segs)))+f"amix=inputs={len(segs)}:normalize=0,apad,atrim=0:{total:.3f},highpass=f=80,loudnorm=I=-15:TP=-1.5:LRA=9[out]"
-subprocess.run(["ffmpeg","-y","-loglevel","error",*inputs,"-filter_complex",fc,"-map","[out]","-ar","48000","voice.wav"],check=True)
-json.dump({"timing":timing,"total":total},open("timing.json","w"))
-print([round(b-a,2) for f,a,b in segs]); print(timing,total)
+t=0.2; clips=[]; timing=[]; phr=[]
+for li,line in enumerate(LINES):
+    ls=t; ps=[]
+    for pi,(f,a,b) in enumerate(line):
+        out=f"src/l{li}_{pi}.wav"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss",str(max(0,a-PAD)),"-to",str(b+PAD),"-i",f,"-af",f"atempo={TEMPO}","-ar","44100","-ac","1",out],check=True)
+        d=dur(out); clips.append((out,t)); ps.append(round(t,3)); t+=d+IG
+    t-=IG; timing.append((round(ls,3),round(t,3))); phr.append(ps); t+=LG
+total=t-LG+0.9
+inp=sum([["-i",c] for c,_ in clips],[])
+fc="".join(f"[{i}]adelay={int(st*1000)}[d{i}];" for i,(c,st) in enumerate(clips))
+fc+="".join(f"[d{i}]" for i in range(len(clips)))+f"amix=inputs={len(clips)}:normalize=0,apad,atrim=0:{total:.3f},highpass=f=80,loudnorm=I=-15:TP=-1.5:LRA=9[out]"
+subprocess.run(["ffmpeg","-y","-loglevel","error",*inp,"-filter_complex",fc,"-map","[out]","-ar","48000","voice.wav"],check=True)
+json.dump({"timing":timing,"phrases":phr,"total":round(total,3)},open("timing.json","w"))
+print(timing); print("total",round(total,2))

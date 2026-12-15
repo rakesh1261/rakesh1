@@ -10,15 +10,24 @@ FONT = "Poppins"
 # scene boundaries: each scene starts at its voice line (first at 0) and runs to the next
 starts = [0.0] + [TIM[i][0] - 0.12 for i in range(1, 7)] + [TOTAL]
 
+PHR = T.get("phrases")
+# (caption, phrase index) -- x.55 = 55% through that phrase
 CAPS = [
-    [("Silky baal, bina dandruff?", 0.0), ("Champi galat kar rahe ho?", 0.45)],
-    [("Mummy: raat bhar tel lagao!", 0.0), ("Aaj todte hain 4 MYTHS", 0.42), ("aur #4 Mummy wala hai!", 0.72)],
-    [("Tel baal ugata NAHI...", 0.0), ("par wash se pehle nariyal tel", 0.38), ("tootna kam kar sakta hai", 0.7)],
-    [("Dandruff hai?", 0.0), ("Scalp pe tel AVOID karo", 0.35)],
-    [("Thoda sa tel, sirf lengths + ends", 0.0), ("Baal hain, PAKODE nahi talne!", 0.55)],
-    [("Raat bhar? Zaroori nahi!", 0.0), ("1-2 ghante kaafi ho sakte hain", 0.4), ("phir MILD shampoo", 0.75)],
-    [("Soft + shiny baal ho sakte hain", 0.0), ("Naya oil? Patch test pehle!", 0.3), ("Save karo + Follow karo", 0.62)],
+    [("Silky baal, bina dandruff?", 0), ("Champi galat kar rahe ho?", 2)],
+    [("Mummy: raat bhar tel lagao!", 0), ("Aaj todte hain 4 MYTHS", 1), ("aur #4 Mummy wala hai!", 3)],
+    [("Pehla sach: tel baal ugata NAHI", 0), ("par wash se pehle nariyal tel", 2), ("tootna kam kar sakta hai", 2.55)],
+    [("Doosra: dandruff hai?", 0), ("Scalp pe tel AVOID karo", 2), ("Dandruff badh sakta hai", 3)],
+    [("Teesra: thoda sa tel", 0), ("sirf lengths + ends pe", 2), ("Baal hain, PAKODE nahi talne!", 3)],
+    [("Chautha: raat bhar? Zaroori nahi!", 0), ("1-2 ghante kaafi ho sakte hain", 2), ("phir MILD shampoo", 3)],
+    [("Soft + shiny baal ho sakte hain", 0), ("Naya oil? Patch test pehle!", 1), ("Save karo + Follow karo", 3)],
 ]
+def ph_abs(si, x):
+    if not PHR: return TIM[si][0]
+    i = int(x); f = x - i; st = PHR[si][i]
+    en = PHR[si][i + 1] if i + 1 < len(PHR[si]) else TIM[si][1]
+    return st + f * (en - st)
+def ct(si, k):
+    return ph_abs(si, CAPS[si][k][1]) - starts[si]
 
 def ease(x):
     x = max(0, min(1, x)); return 1 - (1 - x) ** 3
@@ -113,8 +122,8 @@ def heart(c, x, y, s, col):
 
 def caption(c, si, lt, dur):
     segs = CAPS[si]; cur = segs[0][0]
-    for s, f in segs:
-        if lt >= f * dur: cur = s
+    for k, (s, f) in enumerate(segs):
+        if lt >= ct(si, k) - 0.05: cur = s
     sz = fit(c, cur, 58, W - 160)
     c.select_font_face(FONT, 0, 1); c.set_font_size(sz); e = c.text_extents(cur)
     bw = e[2] + 70; bx = W / 2 - bw / 2; by = H - 420
@@ -257,10 +266,10 @@ def scene(c, si, lt, dur, t):
         for i in range(6):
             a = t * 1.2 + i * 1.047; sparkle(c, W / 2 + 330 * math.cos(a), 860 + 300 * math.sin(a), 22, GOLD, 0.9 * ease(lt / 0.5))
         big_head(c, pop((lt - 0.15) / 0.45), 450, "HAIR OILING", 132)
-        chip(c, "4 MYTHS", W / 2, 1240, (lt - 0.42 * dur) / 0.35, BLACK, GOLD, 60)
-        k = pop((lt - 0.72 * dur) / 0.35)
+        chip(c, "4 MYTHS", W / 2, 1240, (lt - (ct(1, 1) + 0.25)) / 0.35, BLACK, GOLD, 60)
+        k = pop((lt - (ct(1, 2))) / 0.35)
         if k > 0:
-            c.save(); c.translate(W / 2 + 230, 600); c.scale(k, k); c.rotate(0.12)
+            c.save(); c.translate(W / 2, 1370); c.scale(k, k); c.rotate(-0.04)
             c.set_source_rgba(*HOT, 1); rrect(c, -190, -50, 380, 100, 20); c.fill()
             text(c, "#4 = MUMMY WALA", 0, 14, 38, WHITE); c.restore()
     elif si == 2:
@@ -268,10 +277,10 @@ def scene(c, si, lt, dur, t):
         hair(c, W / 2 - 200, 600, 420, t, n=5, spread=24, a=ease((lt - 0.2) / 0.3))
         chip(c, "GROWTH?", W / 2 + 200, 680, (lt - 0.3) / 0.35, BLACK, WHITE, 44)
         if lt > 0.6: cross(c, W / 2 + 200, 800, 50 * pop((lt - 0.6) / 0.3))
-        kc = pop((lt - 0.38 * dur) / 0.4)
+        kc = pop((lt - (ct(2, 1))) / 0.4)
         if kc > 0: coconut(c, W / 2 + 200, 960, 80 * kc)
-        chip(c, "Wash se PEHLE nariyal tel", W / 2, 1140, (lt - 0.38 * dur) / 0.4, PINK, WHITE, 46)
-        chip(c, "= Kam tootna", W / 2, 1280, (lt - 0.7 * dur) / 0.4, BLACK, GOLD, 54)
+        chip(c, "Wash se PEHLE nariyal tel", W / 2, 1140, (lt - (ct(2, 1))) / 0.4, PINK, WHITE, 46)
+        chip(c, "= Kam tootna", W / 2, 1280, (lt - (ct(2, 2))) / 0.4, BLACK, GOLD, 54)
     elif si == 3:
         number_badge(c, 2, lt)
         # scalp arc with flakes
@@ -282,14 +291,14 @@ def scene(c, si, lt, dur, t):
             fx = W / 2 + random.uniform(-230, 230); fy = 830 + random.uniform(-40, 60) + (lt * 60 * random.uniform(0.5, 1.5)) % 200
             c.set_source_rgba(1, 1, 1, 0.9 * k); c.arc(fx, fy, random.uniform(5, 11), 0, 6.29); c.fill()
         chip(c, "DANDRUFF?", W / 2, 640, (lt - 0.3) / 0.35, PINK, WHITE, 52)
-        chip(c, "Scalp pe tel AVOID", W / 2, 1150, (lt - 0.35 * dur) / 0.4, BLACK, GOLD, 52)
-        if lt > 0.35 * dur + 0.3: cross(c, W / 2 + 330, 1050, 44 * pop((lt - 0.35 * dur - 0.3) / 0.3))
-        chip(c, "Badh sakta hai", W / 2, 1290, (lt - 0.65 * dur) / 0.4, WHITE, BLACK, 42)
+        chip(c, "Scalp pe tel AVOID", W / 2, 1150, (lt - (ct(3, 1))) / 0.4, BLACK, GOLD, 52)
+        if lt > (ct(3, 1)) + 0.3: cross(c, W / 2 + 330, 1050, 44 * pop((lt - (ct(3, 1)) - 0.3) / 0.3))
+        chip(c, "Badh sakta hai", W / 2, 1290, (lt - (ct(3, 2))) / 0.4, WHITE, BLACK, 42)
     elif si == 4:
         number_badge(c, 3, lt)
         hair(c, W / 2, 560, 440, t, n=7, a=ease((lt - 0.1) / 0.3), drops_ends=ease((lt - 0.4) / 0.4))
-        chip(c, "Sirf LENGTHS + ENDS", W / 2, 1100, (lt - 0.3) / 0.4, PINK, WHITE, 52)
-        k = pop((lt - 0.55 * dur) / 0.4)
+        chip(c, "Sirf LENGTHS + ENDS", W / 2, 1100, (lt - ct(4, 1)) / 0.4, PINK, WHITE, 52)
+        k = pop((lt - (ct(4, 2))) / 0.4)
         if k > 0:
             c.save(); c.translate(W / 2, 1265); c.scale(k, k); c.rotate(0.03)
             c.set_source_rgba(1, 1, 1, 0.96); rrect(c, -410, -62, 820, 114, 24); c.fill()
@@ -304,24 +313,24 @@ def scene(c, si, lt, dur, t):
             c.save(); c.translate(W / 2 + 260, 590); c.scale(k, k); c.rotate(-0.1)
             c.set_source_rgba(*RED, 1); c.set_line_width(7); rrect(c, -170, -46, 340, 92, 14); c.stroke()
             text(c, "MUMMY WALA", 0, 14, 40, RED); c.restore()
-        mo = ease((lt - 0.2) / 0.3) * (1 - ease((lt - 0.4 * dur) / 0.3))
+        mo = ease((lt - 0.2) / 0.3) * (1 - ease((lt - (ct(5, 1))) / 0.3))
         if mo > 0:
             moon(c, W / 2 - 180, 790, 110, mo); cross(c, W / 2 - 80, 870, 48, mo)
             big_head(c, mo, 1010, "RAAT BHAR?", 96)
-        kc = pop((lt - 0.4 * dur) / 0.4)
+        kc = pop((lt - (ct(5, 1))) / 0.4)
         if kc > 0:
             c.save(); c.translate(W / 2, 800); c.scale(kc, kc)
             c.set_source_rgba(1, 1, 1, 0.96); c.arc(0, 0, 160, 0, 6.29); c.fill()
             c.set_source_rgba(*GOLD, 1); c.set_line_width(14); c.arc(0, 0, 160, 0, 6.29); c.stroke()
-            c.set_source_rgba(*PINK, 0.55); c.move_to(0, 0); c.arc(0, 0, 140, -math.pi / 2, -math.pi / 2 + math.pi / 3 * min(1, (lt - 0.4 * dur) / 0.8)); c.close_path(); c.fill()
+            c.set_source_rgba(*PINK, 0.55); c.move_to(0, 0); c.arc(0, 0, 140, -math.pi / 2, -math.pi / 2 + math.pi / 3 * min(1, (lt - (ct(5, 1))) / 0.8)); c.close_path(); c.fill()
             c.set_line_cap(1); c.set_source_rgba(*BLACK, 1); c.set_line_width(12); c.move_to(0, 0); c.line_to(0, -90); c.stroke()
             c.restore()
             big_head(c, kc, 1080, "1-2 GHANTE", 110)
-        chip(c, "Phir MILD SHAMPOO", W / 2, 1250, (lt - 0.75 * dur) / 0.4, BLACK, GOLD, 50)
+        chip(c, "Phir MILD SHAMPOO", W / 2, 1250, (lt - (ct(5, 2))) / 0.4, BLACK, GOLD, 50)
     elif si == 6:
         chip(c, "Soft + shiny baal", W / 2, 400, lt / 0.35, BLACK, GOLD, 48)
-        big_head(c, pop((lt - 0.3 * dur) / 0.4), 590, "PATCH TEST", 130)
-        k = pop((lt - 0.6 * dur) / 0.45)
+        big_head(c, pop((lt - (ct(6, 1))) / 0.4), 590, "PATCH TEST", 130)
+        k = pop((lt - (ct(6, 2))) / 0.45)
         if k > 0:
             pul = 1 + 0.05 * math.sin(t * 7)
             c.save(); c.translate(W / 2, 880); c.scale(k * pul, k * pul)
@@ -329,8 +338,8 @@ def scene(c, si, lt, dur, t):
             c.set_source(g); rrect(c, -300, -80, 600, 160, 80); c.fill()
             c.set_source_rgba(*GOLD, 1); c.set_line_width(5); rrect(c, -300, -80, 600, 160, 80); c.stroke()
             text(c, "+ FOLLOW", 0, 26, 76, WHITE); c.restore()
-            text(c, "@beautywali_didi", W / 2, 1030, 46, GOLD, alpha=ease((lt - 0.6 * dur - 0.3) / 0.4))
-        chip(c, "SAVE karo, agli champi se pehle", W / 2, 1200, (lt - 0.7 * dur) / 0.4, BLACK, GOLD, 40)
+            text(c, "@beautywali_didi", W / 2, 1030, 46, GOLD, alpha=ease((lt - (ct(6, 2)) - 0.3) / 0.4))
+        chip(c, "SAVE karo, agli champi se pehle", W / 2, 1200, (lt - (ct(6, 2) + 0.35)) / 0.4, BLACK, GOLD, 40)
 
 surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
 only = [int(a) for a in sys.argv[1:]]
