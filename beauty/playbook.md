@@ -1,5 +1,5 @@
 # Beautywali Didi — Growth Playbook
-Last updated: 2026-12-15 (after Ep 03 published)
+Last updated: 2026-12-24 (after Ep 04 published)
 
 ## Audience (hypotheses unless marked [from comments])
 - Core problems: hair fall, dandruff (worse in winter), tan, acne marks, ingredient confusion
@@ -7,9 +7,9 @@ Last updated: 2026-12-15 (after Ep 03 published)
 - Requested topics: none yet (no comment data pulled)
 
 ## What's working (evidence)
-- No metrics yet: Windsor reads paused on 2026-12-14 (free plan, 4 accounts connected vs 1 allowed). Only 2 reels live — all patterns are hypotheses.
-- Hooks: Ep1 benefit+question; Ep2 benefit+"sahi laga rahe ho?"; Ep3 myth-busting + open loop ("chautha Mummy wala")
-- Topics/categories: skincare x2 → Ep3 haircare (rotation)
+- No metrics yet: Windsor reads paused since 2026-12-14, still paused 24 Dec (free plan, 4 accounts connected vs 1 allowed). 4 reels live — all patterns are hypotheses.
+- Hooks: Ep1 benefit+question; Ep2 benefit+"sahi laga rahe ho?"; Ep3 myth-busting + open loop ("chautha Mummy wala"); Ep4 mistake-based + open loop ("chautha aapke lip balm ka")
+- Topics/categories: skincare x2 → Ep3 haircare → Ep4 lips (next: haircare, makeup or men)
 - Covers: topic-reveal scene
 - CTAs: Save + follow in voice; comment question pinned
 
@@ -18,6 +18,8 @@ Last updated: 2026-12-15 (after Ep 03 published)
 - One open loop in line 2, paid off by the last tip
 - Topic-specific save/share CTA ("us dost ko bhejo jo…")
 - Voice: TTSForFree Swara works on free quota (Priya Gemini too costly); needs ~1.38x + tight phrase gaps to hit ~33 s
+- Fallback voice: Kokoro hf_beta offline (ep04/tts.py, model speed 1.12, tempo 1.08); TTSForFree audio host is blocked in the cloud workspace
+- Transcribe any AI voice before posting: "papdi" came out as "pappi", "soft" was mumbled; swap such words
 ## Do less
 - Repeating the same "sahi laga rahe ho?" hook wording two episodes running
 - Same category 3x in a row
@@ -28,3 +30,4 @@ Last updated: 2026-12-15 (after Ep 03 published)
 | 1 | Niacinamide | benefit+question | Save+Follow | n/a | n/a | n/a | n/a | metrics blocked |
 | 2 | Sunscreen myths | benefit+question | Save+Follow | n/a | n/a | n/a | n/a | metrics blocked |
 | 3 | Hair oiling myths | myth-bust + open loop | Save (agli champi se pehle) | — | — | — | — | published 15 Dec; TTSForFree Swara voice (1.38x, phrase-level caption sync) |
+| 4 | Winter lip care | mistake-based + open loop | Save (poori sardi) | — | — | — | — | published 24 Dec; Kokoro hf_beta voice, 32 s |

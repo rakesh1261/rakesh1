@@ -13,3 +13,6 @@ Hook style: mistake-based + open loop (chautha = lip balm)
 Sources: AAD "7 dermatologists' tips for healing dry, chapped lips"; AAD "Dry and chapped lips"; Cleveland Clinic "How to get rid of chapped lips".
 
 Primary CTA: Save ("Sardi ke liye save karo"). Comment Q: balm thanda-tingly lagta hai? + next topic (dandruff / cracked heels).
+
+## As published 24 Dec (Kokoro hf_beta voice)
+Word swaps for clear AI pronunciation: soft → mulayam (hook + result), thook → laar, papdi → sookhi skin.
