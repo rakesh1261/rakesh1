@@ -1,3 +1,4 @@
 Reel template for Beautywali Didi (approved format, 11 Dec 2026).
 - audio.py: cuts voice lines from src/raw.wav using silencedetect segments (edit `segs`), speeds 1.15x, pause 0.28s, loudnorm -> voice.wav + timing.json
 - render.py: 1080x1920 30fps cairo renderer; pink-black gradient, gold frame, bokeh, logo pill top, follow bar bottom, synced captions (CAPS), one scene per voice line (edit CAPS and scene()). Needs `pip install cairocffi`, Poppins font, ffmpeg. Run from the episode folder with out/ created.
+- music.py (added 26 Dec 2026): synthesizes a royalty-free background bed (pad + pluck arpeggio + soft beat; no samples) matched to voice.wav length, ~15 dB under the voice and sidechain-ducked when she speaks. `python3 ../template/music.py voice.wav voice_music.wav <seed> <bpm>`; then mux voice_music.wav instead of voice.wav in render.py. Change seed each episode (variety); bpm 96–110.
