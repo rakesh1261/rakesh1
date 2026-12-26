@@ -6,6 +6,7 @@
 | 2 | 2026-12-11 | Sunscreen myths: 4 myths | Published | 17921408706265646 |
 | 3 | 2026-12-15 | Hair oiling myths: 4 sach (haircare; hook: myth-busting + open loop; voice TTSForFree Swara 1.38x) | Published | 17916687999571386 |
 | 4 | 2026-12-24 | Winter lip care: 4 sach (skincare/lips; hook: mistake-based + open loop; voice Kokoro hf_beta, offline) | Published | 17982127854178710 |
+| 5 | 2026-12-26 | Dandruff ya dry scalp: 4 sach (haircare; hook: question-based + open loop; ep05_script.md) | Script ready | — |
 
 ## Ideas queue (pick in order, skip if done)
-Sunscreen myths · Vitamin C serum · Retinol beginners · Hyaluronic acid · Moisturiser for oily skin · Face wash mistakes · Dandruff fixes · Men's basic skincare · Under-eye dark circles · Kajal/eyeliner smudge-proof tips · Lipstick shade for Indian skin tones · Salicylic acid for acne · Toner: needed or not · Winter dry scalp vs dandruff · Men's beard care basics · Kajal for sensitive eyes · Cracked heels winter · Winter body dry skin (bathing mistakes) · Lip scrub: needed or not
+Sunscreen myths · Vitamin C serum · Retinol beginners · Hyaluronic acid · Moisturiser for oily skin · Face wash mistakes · Dandruff fixes · Men's basic skincare · Under-eye dark circles · Kajal/eyeliner smudge-proof tips · Lipstick shade for Indian skin tones · Salicylic acid for acne · Toner: needed or not · Men's beard care basics · Kajal for sensitive eyes · Cracked heels winter · Winter body dry skin (bathing mistakes) · Lip scrub: needed or not · Anti-dandruff shampoo kaise use karein · Itchy scalp in winter · Hair wash frequency (roz ya hafte mein 2 baar)
