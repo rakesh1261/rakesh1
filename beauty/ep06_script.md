@@ -15,3 +15,5 @@ Topic scores: kajal smudge-proof 43/50; men's basic skincare 38; under-eye dark 
 Sources: L'Oréal Paris "Why eyeliner smears" (lid oils, powder before lining, keep powder off waterline, set liner with matching shadow, skip watery inner corners, thin line); US FDA "Kohl, Kajal, Al-Kahal, Surma... beware lead poisoning" (lead can be >50% of some kohl products; children at greatest risk).
 Safety: hedged "ho sakta hai"; patch test; doctor if burning; no brand names.
 Primary CTA: Save ("agli party se pehle"). Share: Mummy (baby kajal tradition). Comment Q: kajal kitne baje tak tikta hai + next topic.
+
+v2 (30 Dec 2026): voice re-generated with TTSForFree Swara (hi-IN neural, one MP3 per line, ~430 credits of 2000 daily free) -> audio_swara.py 1.46 (dead air squeezed) = 34.3 s; music_lofi.py seed 6, 86 bpm, gap -14.5 LUFS (bed ~13 dB under voice while speaking, ~-23 dB RMS on end card). Kokoro tts.py/audio.py kept for reference.

@@ -17,7 +17,7 @@ Last updated: 2026-12-26 (after Ep 05 published)
 - Myth-busting "4 sach" format with a relatable Indian-household angle (Mummy/champi)
 - One open loop in line 2, paid off by the last tip
 - Topic-specific save/share CTA ("us dost ko bhejo jo…")
-- Voice: TTSForFree Swara works on free quota (Priya Gemini too costly); needs ~1.38x + tight phrase gaps to hit ~33 s
+- Voice: TTSForFree Swara (hi-IN neural) is the default self-generated voice — one MP3 per line via MCP, cdn.ttsforfree.com downloads work from the cloud (30 Dec); ep06/audio_swara.py, tempo ~1.46 for ~34 s. Kokoro hf_beta is fallback only (Rakesh: robotic)
 - Fallback voice: Kokoro hf_beta offline (ep04/tts.py, model speed 1.12, tempo 1.08); TTSForFree audio host is blocked in the cloud workspace
 - Transcribe any AI voice before posting: "papdi" came out as "pappi", "soft" was mumbled; swap such words
 - Using the previous reel's comment question to choose the next topic (Ep4 → Ep5 dandruff)
