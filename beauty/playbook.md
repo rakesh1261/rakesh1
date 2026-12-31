@@ -1,5 +1,5 @@
 # Beautywali Didi — Growth Playbook
-Last updated: 2026-12-26 (after Ep 05 published)
+Last updated: 2026-12-31 (after Ep 06 v2 published)
 
 ## Audience (hypotheses unless marked [from comments])
 - Core problems: hair fall, dandruff (worse in winter), tan, acne marks, ingredient confusion
@@ -26,6 +26,7 @@ Last updated: 2026-12-26 (after Ep 05 published)
 ## Do less
 - Repeating the same "sahi laga rahe ho?" hook wording two episodes running
 - Same category 3x in a row
+- Offline Kokoro voice as the main voice (Rakesh: robotic, mispronounces); beepy/quiet synth music bed
 
 ## Episode log (short)
 | Ep | Topic | Hook style | CTA | Views | Saves | Shares | Follows | Note |
@@ -35,3 +36,4 @@ Last updated: 2026-12-26 (after Ep 05 published)
 | 3 | Hair oiling myths | myth-bust + open loop | Save (agli champi se pehle) | — | — | — | — | published 15 Dec; TTSForFree Swara voice (1.38x, phrase-level caption sync) |
 | 4 | Winter lip care | mistake-based + open loop | Save (poori sardi) | — | — | — | — | published 24 Dec; Kokoro hf_beta voice, 32 s |
 | 5 | Dandruff vs dry scalp | question-based + open loop | Save (agli hair wash se pehle) | — | — | — | — | published 26 Dec; Kokoro hf_beta, 33 s; yeast-party joke |
+| 6 | Kajal smudge-proof (makeup) | story-tease + open loop (#4 Mummy) | Save (agli party se pehle) + share to Mummy | — | — | — | — | published 31 Dec (v2): Swara voice 1.46x, 34 s; lo-fi bed seed 6/86 bpm, -14.5 LUFS gap; patterns: before-state split-screen frame 1, share-driven CTA; Windsor reads still paused |
